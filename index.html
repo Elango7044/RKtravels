@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RK Travels | Premium Cab Booking</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS -->
+    
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <img src="image/logo.png" alt="RK Travels">
+
+        <h1>RK Travels</h1>
+
+    </div>
+
+    <nav>
+
+        <a href="#">Home</a>
+        <a href="#">Fleet</a>
+        <a href="#">Book Now</a>
+        <a href="#">Contact</a>
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <div class="overlay">
+
+        <h2>Premium Cab & Driver Booking</h2>
+
+        <p>
+            Safe • Reliable • Affordable
+        </p>
+
+        <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+
+            Book Now
+
+        </button>
+
+    </div>
+
+</section>
+
+<section id="booking">
+
+    <h2>Book Your Ride</h2>
+
+    <div class="booking-card">
+
+        <div class="left-panel">
+
+            <label>Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter phone number">
+
+            <label>Select Vehicle</label>
+
+            <select id="vehicle">
+
+                <option value="sedan">🚕 Maruti Suzuki Dzire</option>
+
+                <option value="ertiga">🚙 Maruti Suzuki Ertiga</option>
+
+                <option value="innova">🚐 Toyota Innova Crysta</option>
+
+                <option value="tempo">🚌 Tempo Traveller</option>
+
+                <option value="driver">👨‍✈️ Professional Driver</option>
+
+            </select>
+
+            <div id="vehicleInfo"></div>
+            <label>Trip Type</label>
+
+<select id="tripType">
+
+    <option value="One Way">🚕 One Way</option>
+
+    <option value="Round Trip">🔄 Round Trip</option>
+
+</select>
+<label>Journey Date</label>
+
+<input type="date" id="journeyDate">
+<label>Pickup Time</label>
+
+<input type="time" id="pickupTime">
+<label>Special Instructions</label>
+
+<textarea
+id="notes"
+rows="3"
+placeholder="Example: Airport Pickup, Extra Luggage, Child Seat..."></textarea>
+
+<label>Pickup Location</label>
+<div id="pickup" class="google-place-input"></div>
+
+<label>Drop Location</label>
+<div id="drop" class="google-place-input"></div>
+<label>Distance</label>
+<input type="text" id="km" readonly>
+<label>Travel Time</label>
+<input type="text" id="duration" readonly>
+            <button id="fareBtn">
+                Calculate Fare
+            </button>
+
+            <h2 id="result"></h2>
+            <button id="whatsappBtn" onclick="bookWhatsApp()">
+                📲 Book on WhatsApp
+            </button>
+
+        </div>
+        
+
+        <div class="right-panel">
+
+            <img id="vehicleImage" src="image/dzire.jpeg" alt="Vehicle"> 
+        </div>
+
+    </div>
+
+</section>
+<section class="map-section">
+    <h2>Find Us</h2>
+    <div id="map"></div>
+</section>
+
+<script src="./js/vehicles.js"></script>
+<script src="js/map.js"></script>
+<script src="./js/autocomplete.js"></script>
+<script src="js/route.js"></script>
+<script src="./js/booking.js"></script>
+<script src="./js/app.js"></script>
+<script>
+    function initGoogleMaps() {
+        console.log("Google Maps loaded");
+
+        initMap();
+        initGoogleAutocomplete();
+    }
+</script>
+
+<script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDyA3q9ikq1yD4_GUtNlFwXxMeOCdeECAM&libraries=places&callback=initGoogleMaps"
+    async
+    defer>
+</script>
+</body>
+</html>
