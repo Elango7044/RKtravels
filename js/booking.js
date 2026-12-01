@@ -98,12 +98,9 @@ function bookWhatsApp() {
     const vehicle =
         vehicles[selected];
 
-    const pickup =
-        document.getElementById("pickup").value.trim();
+    const pickup = pickupLocation?.address || "";
 
-    const drop =
-        document.getElementById("drop").value.trim();
-
+const drop = dropLocation?.address || "";
     const distance =
         document.getElementById("km").value;
 
@@ -183,6 +180,15 @@ function bookWhatsApp() {
         return;
 
     }
+    if (!pickupLocation) {
+    alert("Please select a Pickup Location.");
+    return;
+}
+
+if (!dropLocation) {
+    alert("Please select a Drop Location.");
+    return;
+}
 
 
     // -------------------------
